@@ -7,7 +7,7 @@ Silence is a skill for Codex and Claude Code that enables quiet, final-only work
 In Codex, run:
 
 ```text
-$skill-installer https://github.com/jake-w-liu/silence/tree/main/silence
+$skill-installer https://github.com/jake-w-liu/silence/tree/main/skills/silence
 ```
 
 Restart Codex after installation so the new skill is discovered.
@@ -46,9 +46,9 @@ Codex or Claude Code can also select it when you ask for silence, quiet mode, no
 skills/
   silence/
     SKILL.md
-silence/
-  SKILL.md
-  agents/openai.yaml
+    agents/openai.yaml
+tests/
+  test_layout.py
 ```
 
-The `skills/silence/SKILL.md` and `.claude-plugin/` files support Claude Code; the original `silence/SKILL.md` and `silence/agents/openai.yaml` are retained for the Codex installer.
+`skills/silence/SKILL.md` holds the instructions, the same for every agent, and `skills/silence/agents/openai.yaml` the title and default prompt for Codex. The manifests in `.claude-plugin/` name no version, because Claude Code then takes every new commit as an update.
